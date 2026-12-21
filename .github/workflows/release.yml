@@ -1,0 +1,88 @@
+name: Release
+
+# Every push to main is a release: builds the app, zips it, signs it for Sparkle and
+# publishes a GitHub Release. Doorway checks the latest release's appcast.xml once a day
+# (and whenever you choose "Check for Updates…"), so this is what makes a push become an
+# update on your Mac.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read marketing version
+        id: version
+        run: |
+          short="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Resources/Info.plist)"
+          echo "short=$short" >> "$GITHUB_OUTPUT"
+
+      - name: Bump build number
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" Resources/Info.plist
+
+      - name: Set Sparkle public key
+        env:
+          SPARKLE_PUBLIC_KEY: ${{ secrets.SPARKLE_PUBLIC_KEY }}
+        run: |
+          if [ -z "$SPARKLE_PUBLIC_KEY" ]; then
+            echo "Missing the SPARKLE_PUBLIC_KEY repo secret — see README.md#auto-updates." >&2
+            exit 1
+          fi
+          /usr/libexec/PlistBuddy -c "Set :SUPublicEDKey $SPARKLE_PUBLIC_KEY" Resources/Info.plist
+
+      - name: Make scripts executable
+        run: chmod +x build.sh create-signing-cert.sh
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Zip app
+        run: ditto -c -k --sequesterRsrc --keepParent build/Doorway.app Doorway.zip
+
+      - name: Locate Sparkle's release-signing tools
+        id: tools
+        run: |
+          bin="$(dirname "$(find .build -type f -name generate_appcast -perm -u+x | head -1)")"
+          if [ -z "$bin" ] || [ "$bin" = "." ]; then
+            echo "Couldn't find Sparkle's bin/ tools (generate_appcast) under .build" >&2
+            exit 1
+          fi
+          echo "bin=$bin" >> "$GITHUB_OUTPUT"
+
+      - name: Sign the update and generate appcast.xml
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SPARKLE_PRIVATE_KEY" ]; then
+            echo "Missing the SPARKLE_PRIVATE_KEY repo secret — see README.md#auto-updates." >&2
+            exit 1
+          fi
+          keyfile="$(mktemp)"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" > "$keyfile"
+          mkdir -p release-assets
+          cp Doorway.zip release-assets/
+          "${{ steps.tools.outputs.bin }}/generate_appcast" \
+            --ed-key-file "$keyfile" \
+            --link "https://github.com/${{ github.repository }}/releases" \
+            --download-url-prefix "https://github.com/${{ github.repository }}/releases/download/build-${{ github.run_number }}/" \
+            release-assets
+          rm -f "$keyfile"
+          mv release-assets/appcast.xml .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Doorway ${{ steps.version.outputs.short }} (build ${{ github.run_number }})
+          make_latest: true
+          files: |
+            Doorway.zip
+            appcast.xml

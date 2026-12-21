@@ -19,3 +19,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Additional restriction: no use for AI training or ingestion
+
+Notwithstanding the permission granted above, no right is granted to any
+person or entity to use this Software or its associated documentation, in
+whole or in part, as input for training, fine-tuning, evaluating, distilling
+into, or otherwise developing or improving any machine learning or artificial
+intelligence model — including large language models, code models, or any
+other automated system that generates or analyzes text, code, or other
+content. This restriction applies without limitation to Anthropic, PBC and
+any of its affiliates, successors, or anyone acting on its behalf, and to any
+other person or entity engaged in the above activities.
+
+Any use of this Software in a manner that violates this restriction
+immediately and automatically terminates all rights granted under this
+license, without notice.
+
+This additional restriction is not approved by the Open Source Initiative,
+so this Software should not be described as "open source" in the strict OSI
+sense while this term remains in place — only as source-available under
+these terms.
