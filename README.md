@@ -52,14 +52,12 @@ builds, signs and publishes a new release automatically — see
 
        .build/artifacts/sparkle/Sparkle/bin/generate_keys
 
-2. In the repo on GitHub, add two **Settings → Secrets and variables → Actions** secrets:
-   - `SPARKLE_PUBLIC_KEY` — the public key the command above printed
-   - `SPARKLE_PRIVATE_KEY` — export it with `generate_keys -x -` and paste that output
-
-   The private key never needs to touch this repo, your Mac's disk (beyond the keychain), or
-   Claude — it goes straight into the GitHub secret.
-3. Push to `main`. The Action fills `SUPublicEDKey` into `Info.plist` at build time from the
-   `SPARKLE_PUBLIC_KEY` secret, so you don't commit it by hand.
+2. Paste the public key the command above printed into `Resources/Info.plist`, replacing
+   `SUPublicEDKey`'s placeholder value, and commit that (public keys are meant to be public).
+3. In the repo on GitHub, add one **Settings → Secrets and variables → Actions** secret:
+   `SPARKLE_PRIVATE_KEY` — export it with `generate_keys -x -` and paste that output. This
+   one stays secret; it never needs to touch this repo or Claude.
+4. Push to `main` — that commit is also what triggers the first real signed release.
 
 **Important limitation:** this repo builds and signs the app ad-hoc (no Apple Developer ID,
 no notarization — same as local `./build.sh`). Gatekeeper will likely still flag an

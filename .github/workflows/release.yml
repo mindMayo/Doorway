@@ -28,15 +28,13 @@ jobs:
         run: |
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" Resources/Info.plist
 
-      - name: Set Sparkle public key
-        env:
-          SPARKLE_PUBLIC_KEY: ${{ secrets.SPARKLE_PUBLIC_KEY }}
+      - name: Check Sparkle public key is set
         run: |
-          if [ -z "$SPARKLE_PUBLIC_KEY" ]; then
-            echo "Missing the SPARKLE_PUBLIC_KEY repo secret — see README.md#auto-updates." >&2
+          key="$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" Resources/Info.plist)"
+          if [ "$key" = "PASTE_YOUR_SPARKLE_PUBLIC_KEY_HERE" ] || [ -z "$key" ]; then
+            echo "Resources/Info.plist's SUPublicEDKey is still a placeholder — see README.md#auto-updates." >&2
             exit 1
           fi
-          /usr/libexec/PlistBuddy -c "Set :SUPublicEDKey $SPARKLE_PUBLIC_KEY" Resources/Info.plist
 
       - name: Make scripts executable
         run: chmod +x build.sh create-signing-cert.sh
