@@ -59,7 +59,6 @@ struct MenuContent: View {
         Divider()
         Button("Open Calendar") { store.revealInCalendar() }
         Text("⌥ click copies link · ⇧ click shows in Calendar · ⚠︎ overlaps").font(.caption)
-        Button("Check for Updates…") { UpdateController.shared.checkForUpdates() }
         Button("Settings…") {
             NSApp.activate(ignoringOtherApps: true)
             openSettings()

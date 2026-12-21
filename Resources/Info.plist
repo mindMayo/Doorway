@@ -17,15 +17,5 @@
 	<string>Doorway reads your calendar events to show and join your meetings.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Doorway reads your calendar events to show and join your meetings.</string>
-	<key>SUFeedURL</key>
-	<string>https://github.com/mindMayo/doorway/releases/latest/download/appcast.xml</string>
-	<key>SUEnableAutomaticChecks</key>
-	<true/>
-	<key>SUScheduledCheckInterval</key>
-	<integer>86400</integer>
-	<key>SUAllowsAutomaticUpdates</key>
-	<true/>
-	<key>SUPublicEDKey</key>
-	<string>au1cHoprfH5vIXDd8I3NxW4ihY4APLwJBlC/kTrW2jM</string>
 </dict>
 </plist>

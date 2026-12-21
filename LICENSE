@@ -28,7 +28,7 @@ Notwithstanding the permission granted above, no right is granted to any
 person or entity to use this Software or its associated documentation, in
 whole or in part, as input for training, fine-tuning, evaluating, distilling
 into, or otherwise developing or improving any machine learning or artificial
-intelligence model — including large language models, code models, or any
+intelligence model, including large language models, code models, or any
 other automated system that generates or analyzes text, code, or other
 content. This restriction applies without limitation to Anthropic, PBC and
 any of its affiliates, successors, or anyone acting on its behalf, and to any
@@ -40,5 +40,5 @@ license, without notice.
 
 This additional restriction is not approved by the Open Source Initiative,
 so this Software should not be described as "open source" in the strict OSI
-sense while this term remains in place — only as source-available under
+sense while this term remains in place, only as source-available under
 these terms.

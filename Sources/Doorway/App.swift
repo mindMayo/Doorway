@@ -7,7 +7,6 @@ struct DoorwayApp: App {
     init() {
         Prefs.registerDefaults()
         Notifier.shared.setup()
-        _ = UpdateController.shared   // starts Sparkle's background update checks
     }
 
     var body: some Scene {
